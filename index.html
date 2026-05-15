@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GE ELEC6 E-Portfolio</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: linear-gradient(135deg, #020617, #0f172a, #111827);
+      color: #f8fafc;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Animated Background */
+    .bg-animation span {
+      position: fixed;
+      width: 20px;
+      height: 20px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 50%;
+      animation: animate 20s linear infinite;
+      bottom: -150px;
+      z-index: -1;
+    }
+
+    .bg-animation span:nth-child(1) {
+      left: 10%;
+      width: 80px;
+      height: 80px;
+      animation-duration: 18s;
+      background: rgba(59,130,246,0.2);
+    }
+
+    .bg-animation span:nth-child(2) {
+      left: 30%;
+      width: 50px;
+      height: 50px;
+      animation-duration: 22s;
+      background: rgba(168,85,247,0.2);
+    }
+
+    .bg-animation span:nth-child(3) {
+      left: 50%;
+      width: 100px;
+      height: 100px;
+      animation-duration: 25s;
+      background: rgba(236,72,153,0.15);
+    }
+
+    .bg-animation span:nth-child(4) {
+      left: 70%;
+      width: 60px;
+      height: 60px;
+      animation-duration: 20s;
+      background: rgba(34,211,238,0.2);
+    }
+
+    .bg-animation span:nth-child(5) {
+      left: 90%;
+      width: 120px;
+      height: 120px;
+      animation-duration: 28s;
+      background: rgba(99,102,241,0.18);
+    }
+
+    @keyframes animate {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-1200px) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    nav {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(18px);
+      background: rgba(2,6,23,0.65);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .nav-container {
+      max-width: 1250px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 900;
+      background: linear-gradient(to right, #60a5fa, #22d3ee, #c084fc, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #cbd5e1;
+      font-weight: 600;
+      position: relative;
+      transition: 0.4s ease;
+      text-shadow: 0 0 0 rgba(96, 165, 250, 0);
+    }
+
+    nav a:hover {
+      color: #60a5fa;
+      text-shadow: 0 0 15px rgba(96, 165, 250, 0.8);
+      letter-spacing: 1px;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 3px;
+      left: 0;
+      bottom: -7px;
+      border-radius: 20px;
+      background: linear-gradient(to right, #60a5fa, #a855f7);
+      transition: 0.3s;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    header {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 120px 20px 80px;
+      position: relative;
+    }
+
+    .hero {
+      max-width: 1250px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      align-items: center;
+      gap: 70px;
+    }
+
+    .hero-text h1 {
+      font-size: 82px;
+      line-height: 1;
+      margin-bottom: 25px;
+      font-weight: 900;
+    }
+
+    .hero-text span {
+      background: linear-gradient(to right, #60a5fa, #22d3ee, #c084fc, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-text p {
+      font-size: 20px;
+      color: #cbd5e1;
+      line-height: 1.9;
+      margin-bottom: 35px;
+      max-width: 650px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 16px 32px;
+      border-radius: 16px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: 0.4s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(to right, #2563eb, #7c3aed, #ec4899);
+      color: white;
+      box-shadow: 0 15px 40px rgba(168,85,247,0.35);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: 0.6s ease;
+    }
+
+    .btn-primary:hover::before {
+      left: 100%;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-8px) scale(1.05);
+      box-shadow: 0 30px 60px rgba(236,72,153,0.5);
+      animation: btnPulse 0.6s ease;
+    }
+
+    @keyframes btnPulse {
+      0%, 100% { box-shadow: 0 30px 60px rgba(236,72,153,0.5); }
+      50% { box-shadow: 0 40px 80px rgba(236,72,153,0.7); }
+    }
+
+    .btn-secondary {
+      border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.04);
+      backdrop-filter: blur(12px);
+      color: white;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.1);
+      transform: translateY(-4px);
+    }
+
+    .hero-image {
+      display: flex;
+      justify-content: center;
+      position: relative;
+    }
+
+    .hero-image::before {
+      content: '';
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border-radius: 40px;
+      background: linear-gradient(to right, #2563eb, #7c3aed, #ec4899);
+      filter: blur(60px);
+      opacity: 0.45;
+      animation: pulse 4s ease-in-out infinite;
+      z-index: -1;
+    }
+
+    @keyframes pulse {
+      0%,100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    .profile-img {
+      width: 380px;
+      height: 380px;
+      border-radius: 35px;
+      object-fit: cover;
+      border: 1px solid rgba(255,255,255,0.15);
+      box-shadow: 0 25px 60px rgba(0,0,0,0.45);
+      transition: 0.4s ease;
+    }
+
+    .profile-img:hover {
+      transform: scale(1.08) rotate(3deg);
+      filter: brightness(1.15) drop-shadow(0 20px 40px rgba(96, 165, 250, 0.4));
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1250px;
+      margin: auto;
+      padding-bottom: 120px;
+    }
+
+    section {
+      margin-bottom: 130px;
+    }
+
+    .section-title {
+      font-size: 56px;
+      margin-bottom: 55px;
+      font-weight: 900;
+      position: relative;
+      display: inline-block;
+      animation: titleGlow 3s ease-in-out infinite;
+    }
+
+    @keyframes titleGlow {
+      0%, 100% { text-shadow: 0 0 20px rgba(96, 165, 250, 0.3); }
+      50% { text-shadow: 0 0 40px rgba(168, 85, 247, 0.6); }
+    }
+
+    .section-title::after {
+      content: '';
+      width: 0;
+      height: 6px;
+      border-radius: 30px;
+      background: linear-gradient(to right, #60a5fa, #22d3ee, #c084fc, #f472b6);
+      position: absolute;
+      bottom: -14px;
+      left: 0;
+      animation: expandLine 0.8s ease-out forwards;
+    }
+
+    @keyframes expandLine {
+      to {
+        width: 70%;
+      }
+    }
+
+    .glass-card {
+      background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 35px;
+      padding: 50px;
+      backdrop-filter: blur(18px);
+      transition: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      overflow: hidden;
+      animation: cardFadeIn 0.8s ease-out;
+    }
+
+    @keyframes cardFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: rgba(96, 165, 250, 0.1);
+      top: -150px;
+      right: -150px;
+      transition: 0.6s ease;
+    }
+
+    .glass-card:hover::before {
+      top: -100px;
+      right: -100px;
+      background: rgba(168, 85, 247, 0.15);
+    }
+
+    .glass-card:hover {
+      transform: translateY(-15px) scale(1.02);
+      box-shadow: 0 40px 80px rgba(96, 165, 250, 0.3);
+      border-color: rgba(96, 165, 250, 0.3);
+    }
+
+    .glass-card h2 {
+      font-size: 34px;
+      margin-bottom: 20px;
+    }
+
+    .glass-card p {
+      color: #cbd5e1;
+      line-height: 2;
+      font-size: 17px;
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 35px;
+    }
+
+    .portfolio-item {
+      background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 30px;
+      overflow: hidden;
+      backdrop-filter: blur(14px);
+      transition: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      animation: itemSlideIn 0.7s ease-out backwards;
+    }
+
+    .portfolio-item:nth-child(1) { animation-delay: 0.1s; }
+    .portfolio-item:nth-child(2) { animation-delay: 0.2s; }
+    .portfolio-item:nth-child(3) { animation-delay: 0.3s; }
+    .portfolio-item:nth-child(4) { animation-delay: 0.4s; }
+
+    @keyframes itemSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .portfolio-item::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(59,130,246,0.2), rgba(236,72,153,0.15));
+      opacity: 0;
+      transition: 0.5s ease;
+      z-index: 1;
+    }
+
+    .portfolio-item:hover::before {
+      opacity: 1;
+    }
+
+    .portfolio-item:hover {
+      transform: translateY(-16px) scale(1.05) rotate(1deg);
+      box-shadow: 0 40px 80px rgba(59,130,246,0.4);
+      border-color: rgba(96, 165, 250, 0.4);
+    }
+
+    .portfolio-item img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      transition: 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      z-index: 2;
+    }
+
+    .portfolio-item:hover img {
+      transform: scale(1.1) rotate(2deg);
+      filter: brightness(1.1);
+    }
+
+    .portfolio-content {
+      padding: 32px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .portfolio-content h3 {
+      font-size: 28px;
+      margin-bottom: 15px;
+    }
+
+    .portfolio-content p {
+      color: #cbd5e1;
+      line-height: 1.9;
+    }
+
+    .instructor-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      margin-top: 80px;
+      padding: 60px 50px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 40px;
+      backdrop-filter: blur(14px);
+      animation: cardFadeIn 0.8s ease-out;
+    }
+
+    .instructor-image-container {
+      display: flex;
+      justify-content: center;
+      position: relative;
+    }
+
+    .instructor-image-container::before {
+      content: '';
+      position: absolute;
+      width: 380px;
+      height: 380px;
+      border-radius: 40px;
+      background: linear-gradient(to right, #EC4899, #A855F7, #60a5fa);
+      filter: blur(50px);
+      opacity: 0.4;
+      animation: pulse 4s ease-in-out infinite;
+      z-index: -1;
+    }
+
+    .instructor-image {
+      width: 350px;
+      height: 350px;
+      border-radius: 35px;
+      object-fit: cover;
+      border: 2px solid rgba(255,255,255,0.15);
+      box-shadow: 0 30px 70px rgba(236,72,153,0.3);
+      transition: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .instructor-section:hover .instructor-image {
+      transform: scale(1.08) rotate(2deg);
+      box-shadow: 0 40px 90px rgba(236,72,153,0.5);
+    }
+
+    .instructor-content h2 {
+      font-size: 42px;
+      margin-bottom: 25px;
+      background: linear-gradient(to right, #60a5fa, #22d3ee, #c084fc, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.2;
+    }
+
+    .instructor-content p {
+      color: #cbd5e1;
+      line-height: 2;
+      font-size: 17px;
+      margin-bottom: 20px;
+    }
+
+    .instructor-content p:last-of-type {
+      margin-bottom: 0;
+    }
+
+    @media(max-width: 768px) {
+      .instructor-section {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 40px 30px;
+      }
+
+      .instructor-image {
+        width: 280px;
+        height: 280px;
+      }
+
+      .instructor-image-container::before {
+        width: 280px;
+        height: 280px;
+      }
+
+      .instructor-content h2 {
+        font-size: 32px;
+      }
+    }
+
+    .feedback-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 35px;
+    }
+
+    .feedback-card {
+      background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 30px;
+      overflow: hidden;
+      backdrop-filter: blur(14px);
+      transition: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      animation: itemSlideIn 0.7s ease-out backwards;
+    }
+
+    .feedback-card:nth-child(1) { animation-delay: 0.1s; }
+    .feedback-card:nth-child(2) { animation-delay: 0.2s; }
+    .feedback-card:nth-child(3) { animation-delay: 0.3s; }
+    .feedback-card:nth-child(4) { animation-delay: 0.4s; }
+
+    .feedback-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(236,72,153,0.2), rgba(168,85,247,0.15));
+      opacity: 0;
+      transition: 0.5s ease;
+      z-index: 1;
+    }
+
+    .feedback-card:hover::before {
+      opacity: 1;
+    }
+
+    .feedback-card:hover {
+      transform: translateY(-16px) scale(1.05);
+      box-shadow: 0 40px 80px rgba(236,72,153,0.4);
+      border-color: rgba(236, 72, 153, 0.4);
+    }
+
+    .feedback-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      transition: 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      z-index: 2;
+    }
+
+    .feedback-card:hover img {
+      transform: scale(1.1);
+      filter: brightness(1.1);
+    }
+
+    .feedback-content {
+      padding: 32px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .feedback-content h3 {
+      font-size: 26px;
+      margin-bottom: 12px;
+      background: linear-gradient(to right, #60a5fa, #22d3ee, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .feedback-content .subtitle {
+      font-size: 14px;
+      color: #94a3b8;
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+
+    .feedback-content p {
+      color: #cbd5e1;
+      line-height: 1.8;
+      font-size: 15px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 45px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.03);
+      backdrop-filter: blur(10px);
+      color: #94a3b8;
+    }
+
+    @media(max-width: 768px) {
+      .hero-text h1 {
+        font-size: 54px;
+      }
+
+      .section-title {
+        font-size: 42px;
+      }
+
+      .profile-img {
+        width: 290px;
+        height: 290px;
+      }
+
+      .hero {
+        text-align: center;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+    }
+    .file-preview {
+      width: 100%;
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 60px;
+      background: linear-gradient(135deg, rgba(96,165,250,0.1), rgba(168,85,247,0.08));
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      animation: filePulse 3s ease-in-out infinite;
+      transition: 0.4s ease;
+    }
+
+    @keyframes filePulse {
+      0%, 100% { transform: scale(1); filter: brightness(1); }
+      50% { transform: scale(1.05); filter: brightness(1.2); }
+    }
+
+    .portfolio-item:hover .file-preview {
+      animation-play-state: paused;
+      transform: scale(1.08);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-animation">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <nav>
+    <div class="nav-container">
+      <div class="logo">E-Portfolio</div>
+
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#feedback">Feedback</a></li>
+        <li><a href="#outputs">Outputs</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header>
+    <div class="hero">
+
+      <div class="hero-text">
+        <h1>Hello, I'm <span>Adrian Lexter Ajento</span></h1>
+
+        <p>
+          A student showcasing academic achievements, learning experiences,
+          reflections, and outputs through a modern professional e-portfolio.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#outputs" class="btn btn-primary">View Outputs</a>
+          <a href="#about" class="btn btn-secondary">About Me</a>
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <img src="form.png" alt="Profile Picture" class="profile-img">
+      </div>
+
+    </div>
+  </header>
+
+  <div class="container">
+
+    <section id="about">
+      <h1 class="section-title">About My Portfolio</h1>
+
+      <div class="glass-card">
+        <h2>What is an E-Portfolio?</h2>
+
+        <p>
+          An e-portfolio is a digital collection of academic works,
+          achievements, reflections, and experiences that demonstrates personal
+          growth and learning progress throughout a subject.
+          
+          This portfolio contains my outputs, reflections, and academic
+          experiences that highlight the knowledge and skills I gained.
+        </p>
+      </div>
+    </section>
+
+    <section id="experience">
+      <h1 class="section-title">Learning Experience</h1>
+
+      <div class="glass-card">
+        <h2>My Experience in This Subject</h2>
+
+        <p>
+          Throughout this subject, I improved my communication, creativity,
+          critical thinking, and time management skills. The activities and
+          discussions challenged me to become more responsible and confident in
+          presenting ideas and completing academic tasks.
+          
+          Although some activities were challenging, they became valuable
+          experiences that contributed to my personal and academic growth.
+        </p>
+      </div>
+    </section>
+
+    <section id="outputs">
+      <h1 class="section-title">Academic Outputs</h1>
+
+      <div class="portfolio-grid">
+        <div class="portfolio-item">
+          <div class="file-preview">
+            📄
+          </div>
+
+          <div class="portfolio-content">
+            <h3>Class Report Presentation</h3>
+
+            <p>
+              This report presentation improved my confidence in public speaking
+              and strengthened my ability to explain ideas clearly during class
+              discussions.
+            </p>
+
+            <a href="GE Elec  6 Discussion Paper _ Group 1.docx.pdf" download class="file-btn">
+              Download File
+            </a>
+          </div>
+        </div>
+
+        <div class="portfolio-item">
+          <img src="summative test.jpg" alt="Summative Test">
+
+          <div class="portfolio-content">
+            <h3>Summative Test</h3>
+
+            <p>
+              This summative test evaluated my understanding of the lessons and
+              helped me identify my strengths and areas for improvement.
+            </p>
+          </div>
+        </div>
+
+        <div class="portfolio-item">
+          <img src="quiz.jpg" alt="Long Quiz">
+
+          <div class="portfolio-content">
+            <h3>Quiz</h3>
+
+            <p>
+              This quiz tested my understanding of the lessons discussed in
+              class and challenged me to apply what I learned through critical
+              thinking and analysis.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="feedback">
+      <h1 class="section-title">Instructor Feedback</h1>
+
+      <div class="instructor-section">
+        <div class="instructor-image-container">
+          <img src="ma'am.jpg" alt="Instructor" class="instructor-image">
+        </div>
+
+        <div class="instructor-content">
+          <h2>A Heartfelt Thank You</h2>
+
+          <p>
+            I would like to express my sincere gratitude to our instructor for their exceptional dedication, unwavering patience, and expert guidance throughout this entire subject. Your commitment to student success has been truly inspiring and transformative.
+          </p>
+
+          <p>
+            The informative and engaging discussions made complex concepts accessible and relatable. Your ability to explain difficult ideas clearly, combined with your genuine care for each student's understanding, created a learning environment where questions were welcomed and growth was fostered.
+          </p>
+
+          <p>
+            The collaborative activities you designed encouraged meaningful peer interactions and teamwork, which not only enhanced our academic knowledge but also developed our interpersonal skills. Your teaching approach perfectly balanced theoretical knowledge with real-world applications, making our learning journey both meaningful and enjoyable.
+          </p>
+
+          <p>
+            Thank you for being an exemplary educator and for inspiring us to reach beyond our expectations. Your influence will undoubtedly continue to guide our future academic and professional endeavors.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    <p>© 2026 Professional E-Portfolio • Designed with HTML & CSS</p>
+  </footer>
+
+</body>
+</html>
